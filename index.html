@@ -1,0 +1,347 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#4F6D6A">
+  <meta name="description" content="คู่มือเที่ยวบางแสน รวมชายหาด จุดชมวิว ตลาด และแหล่งเรียนรู้ พร้อมค้นหาและเปิดแผนที่">
+  <title>เที่ยวบางแสน | Bangsaen Guide</title>
+  <style>
+    :root {
+      --bg:#FAF8F5; --paper:#fffefa; --ink:#2E2B26; --muted:#77736b;
+      --moss:#4F6D6A; --moss-dark:#3E5956; --clay:#C9A98A;
+      --beige:#EFEAE2; --line:#e7e0d7; --shadow:0 16px 42px #40382c12;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;line-height:1.7}
+    body.modal-open{overflow:hidden}
+    a{color:inherit}
+    button,input{font:inherit}
+    .wrap{width:min(1120px,calc(100% - 36px));margin:auto}
+    header{background:linear-gradient(118deg,#394f4c 0%,#607773 58%,#8b9387 100%);color:#fffaf2;padding:22px 0 78px;position:relative;overflow:hidden}
+    header:after{content:"";position:absolute;width:430px;height:430px;border:1px solid #ffffff30;border-radius:50%;right:-140px;top:-235px;box-shadow:0 0 0 38px #ffffff0b,0 0 0 82px #ffffff0a}
+    nav{display:flex;align-items:center;justify-content:space-between;gap:16px;position:relative;z-index:1}
+    .brand{font-weight:850;font-size:1.08rem;letter-spacing:.8px}.brand span{color:#ddc3a6}
+    nav a{font-size:.92rem;text-decoration:none;color:#f5eee5;margin-left:18px}
+    .hero{position:relative;z-index:1;padding-top:54px;max-width:720px}
+    .eyebrow{font-size:.76rem;letter-spacing:2.2px;font-weight:800;color:#e6cdb2}
+    h1{font-size:clamp(2.2rem,6vw,4.3rem);line-height:1.12;margin:12px 0 16px;letter-spacing:-1.5px}
+    .hero p{font-size:1.06rem;color:#f0ebe3;max-width:610px;margin:0 0 25px}
+    .hero-actions{display:flex;flex-wrap:wrap;gap:12px}
+    .btn{display:inline-flex;align-items:center;justify-content:center;padding:11px 18px;border-radius:999px;text-decoration:none;font-weight:750;border:1px solid transparent;cursor:pointer;transition:.2s}
+    .btn:hover,.card-actions button:hover{transform:translateY(-1px)}
+    .btn-light{background:#f8f2e9;color:#435c58}.btn-outline{border-color:#ffffff80;color:#fffaf2;background:#ffffff0c}
+    main{padding:0 0 60px}
+    .intro{margin-top:-35px;position:relative;z-index:2;background:var(--paper);border:1px solid #fff;border-radius:18px;padding:20px 24px;box-shadow:var(--shadow);display:flex;gap:20px;align-items:center;justify-content:space-between}
+    .intro strong{font-size:1.05rem}.intro p{margin:3px 0 0;color:var(--muted);font-size:.92rem}
+    .intro .pill{white-space:nowrap;background:var(--beige);color:var(--moss-dark);border-radius:99px;padding:7px 12px;font-size:.8rem;font-weight:750}
+    .section-head{display:flex;align-items:end;justify-content:space-between;gap:16px;margin:42px 0 17px}
+    .section-head h2{font-size:1.65rem;margin:0;letter-spacing:-.4px}.section-head p{margin:3px 0 0;color:var(--muted);font-size:.92rem}
+    .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+    .place{background:var(--paper);border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:0 5px 22px #40382c08;display:flex;flex-direction:column;min-width:0}
+    .visual{height:172px;position:relative;background:var(--beige);overflow:hidden}
+    .visual img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .5s}
+    .place:hover .visual img{transform:scale(1.035)}
+    .visual:after{content:"";position:absolute;inset:45% 0 0;background:linear-gradient(transparent,#1f252122);pointer-events:none}
+    .visual small{position:absolute;z-index:1;bottom:11px;left:13px;font-size:.68rem;background:#292a25a8;color:#fffaf2;padding:4px 9px;border-radius:99px;letter-spacing:1px}
+    .place-body{padding:17px;display:flex;flex-direction:column;flex:1}
+    .category{font-size:.7rem;color:var(--moss);font-weight:850;letter-spacing:.7px}
+    .place h3{font-size:1.14rem;margin:5px 0 7px}.place p{font-size:.9rem;color:var(--muted);margin:0 0 12px}
+    .meta{font-size:.81rem;border-top:1px solid var(--line);padding-top:10px;margin-top:auto;color:#625f57}
+    .meta div{margin:4px 0}.meta b{color:var(--ink)}
+    .card-actions{display:flex;gap:8px;margin-top:13px}
+    .card-actions a,.card-actions button{flex:1;text-align:center;text-decoration:none;border:0;border-radius:9px;padding:9px 8px;font-size:.83rem;font-weight:750;cursor:pointer;transition:.2s}
+    .map{background:#e8eeeb;color:var(--moss-dark)}.more{background:var(--beige);color:#665747}
+    .tips{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:24px}
+    .tip{padding:17px;background:var(--paper);border:1px solid var(--line);border-radius:14px}
+    .tip strong{display:block;margin-bottom:4px}.tip p{font-size:.88rem;color:var(--muted);margin:0}
+    .notice{margin-top:26px;padding:16px 18px;background:#f2ece2;border:1px solid #e4d8c7;border-radius:13px;color:#665747;font-size:.88rem}
+    footer{background:#303d39;color:#eee8de;padding:28px 0;font-size:.88rem}
+    footer p{margin:5px 0;color:#d0c9bd}footer code{color:#fff}
+    /* Modal รายละเอียดภายในเว็บไซต์ */
+    .modal{position:fixed;inset:0;z-index:50;display:none;align-items:center;justify-content:center;padding:22px;background:#211f1bcc;backdrop-filter:blur(5px)}
+    .modal.open{display:flex}
+    .modal-panel{width:min(760px,100%);max-height:min(90vh,900px);overflow:auto;background:var(--paper);border-radius:18px;box-shadow:0 24px 80px #0005;position:relative;animation:rise .22s ease}
+    @keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+    .modal-image{width:100%;height:270px;display:block;object-fit:cover;background:var(--beige)}
+    .modal-content{padding:24px 28px 28px}
+    .modal-content h2{font-size:1.65rem;line-height:1.3;margin:5px 0 10px}
+    .modal-content p{color:#625f57;margin:0 0 17px}
+    .modal-close{position:absolute;right:13px;top:13px;width:40px;height:40px;border:0;border-radius:50%;background:#282923c9;color:white;font-size:1.55rem;line-height:1;cursor:pointer;z-index:2}
+    .detail-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:18px 0}
+    .detail-box{background:#f3efe8;border:1px solid #e8e0d5;border-radius:12px;padding:13px}
+    .detail-box h3{font-size:.91rem;margin:0 0 5px;color:var(--moss-dark)}
+    .detail-box p{font-size:.87rem;margin:0;color:#625f57}
+    .modal-map{display:inline-flex;background:var(--moss);color:white;text-decoration:none;padding:10px 15px;border-radius:9px;font-weight:750;font-size:.88rem}
+    @media(max-width:850px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.tips{grid-template-columns:1fr 1fr}}
+    @media(max-width:560px){
+      .wrap{width:min(100% - 26px,1120px)}header{padding-bottom:65px}.hero{padding-top:40px}nav .links{display:none}
+      .intro{display:block}.intro .pill{display:inline-block;margin-top:12px}.section-head{display:block}
+      .grid{grid-template-columns:1fr}.visual{height:190px}.tips{grid-template-columns:1fr}
+      .card-actions a,.card-actions button{font-size:.81rem}.modal{padding:10px}.modal-panel{max-height:94vh;border-radius:14px}
+      .modal-image{height:205px}.modal-content{padding:20px 17px 22px}.modal-content h2{font-size:1.4rem}
+      .detail-grid{grid-template-columns:1fr}
+    }
+  </style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <nav>
+      <div class="brand">BANGSAEN<span>.</span>GUIDE</div>
+      <div class="links"><a href="#places">สถานที่เที่ยว</a><a href="#tips">คำแนะนำ</a></div>
+    </nav>
+    <div class="hero">
+      <div class="eyebrow">CHONBURI · THAILAND</div>
+      <h1>ออกไปพักใจ<br>ริมทะเลบางแสน</h1>
+      <p>รวมพิกัดชายหาด จุดชมวิว ตลาดของกิน และแหล่งเรียนรู้ วางแผนเที่ยวได้ง่ายในหน้าเดียว</p>
+      <div class="hero-actions">
+        <a class="btn btn-light" href="#places">ดูสถานที่เที่ยว</a>
+        <a class="btn btn-outline" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Bangsaen+Chonburi">เปิดแผนที่บางแสน</a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="intro">
+    <div><strong>เที่ยวได้ทั้งวัน ตั้งแต่เช้าจรดเย็น</strong><p>เลือกสถานที่ตามสไตล์ แล้วเปิดรายละเอียดหรือแผนที่ได้ทันที</p></div>
+    <span class="pill">Bangsaen Travel Guide</span>
+  </section>
+
+  <section id="places">
+    <div class="section-head"><div><h2>สถานที่ท่องเที่ยวแนะนำ</h2><p>เลือกชมสถานที่และกดดูรายละเอียดได้ทันที</p></div></div>
+
+    <div id="grid" class="grid">
+      <article class="place" data-category="beach" data-search="หาดบางแสน ชายหาด ทะเล เล่นน้ำ เดินเล่น">
+        <div class="visual"><img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1000&q=85" alt="ชายหาดบางแสนและทะเลสีฟ้า" loading="lazy" onerror="this.onerror=null;this.style.display='none';this.parentElement.style.background='#d9d1c5'"><small>BEACH</small></div>
+        <div class="place-body"><span class="category">ชายหาด / จุดชมวิว</span><h3>หาดบางแสน</h3><p>ชายหาดยอดนิยม บรรยากาศคึกคัก มีแนวทางเดิน ร้านอาหาร และบริการเก้าอี้ชายหาด</p><div class="meta"><div><b>เหมาะไป:</b> เช้าหรือช่วงเย็น</div><div><b>ค่าเข้า:</b> ฟรี (บริการเสริมมีค่าใช้จ่าย)</div></div><div class="card-actions"><a class="map" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Bang+Saen+Beach+Chonburi">Google Maps ↗</a><button class="more" type="button" data-detail="bangsaen">ดูรายละเอียด</button></div></div>
+      </article>
+
+      <article class="place" data-category="beach" data-search="เขาสามมุข จุดชมวิว ศาลเจ้า ลิง ทะเล">
+        <div class="visual"><img src="https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=1000&q=85" alt="ทิวทัศน์ทะเลและภูเขาบริเวณเขาสามมุข" loading="lazy" onerror="this.onerror=null;this.style.display='none';this.parentElement.style.background='#d9d1c5'"><small>VIEWPOINT</small></div>
+        <div class="place-body"><span class="category">ชายหาด / จุดชมวิว</span><h3>เขาสามมุข</h3><p>จุดชมวิวทะเลบนเนินเขา มีศาลเจ้าแม่สามมุขและลิงป่าอาศัยอยู่ในบริเวณ</p><div class="meta"><div><b>เหมาะไป:</b> เช้าหรือก่อนพระอาทิตย์ตก</div><div><b>ค่าเข้า:</b> พื้นที่สาธารณะโดยทั่วไปไม่เก็บค่าเข้า</div></div><div class="card-actions"><a class="map" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Khao+Sam+Muk+Chonburi">Google Maps ↗</a><button class="more" type="button" data-detail="khaosammuk">ดูรายละเอียด</button></div></div>
+      </article>
+
+      <article class="place" data-category="beach" data-search="แหลมแท่น จุดชมวิว พระอาทิตย์ตก ริมทะเล">
+        <div class="visual"><img src="https://images.unsplash.com/photo-1473116763249-2faaef81ccda?auto=format&fit=crop&w=1000&q=85" alt="วิวชายฝั่งทะเลบริเวณแหลมแท่น" loading="lazy" onerror="this.onerror=null;this.style.display='none';this.parentElement.style.background='#d9d1c5'"><small>SEASIDE</small></div>
+        <div class="place-body"><span class="category">ชายหาด / จุดชมวิว</span><h3>แหลมแท่น</h3><p>พื้นที่พักผ่อนริมทะเลทางตอนเหนือของหาดบางแสน มีลานกิจกรรมและวิวทะเลกว้าง</p><div class="meta"><div><b>เหมาะไป:</b> เย็นถึงพระอาทิตย์ตก</div><div><b>ค่าเข้า:</b> พื้นที่สาธารณะ</div></div><div class="card-actions"><a class="map" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Laem+Thaen+Bangsaen">Google Maps ↗</a><button class="more" type="button" data-detail="laemthaen">ดูรายละเอียด</button></div></div>
+      </article>
+
+      <article class="place" data-category="food" data-search="ตลาดปลาบางแสน อาหารทะเล ตลาดญี่ปุ่น ของกิน">
+        <div class="visual"><img src="https://images.unsplash.com/photo-1559737558-2f5a35f4523b?auto=format&fit=crop&w=1000&q=85" alt="อาหารทะเลสดและซูชิในตลาดปลาบางแสน" loading="lazy" onerror="this.onerror=null;this.style.display='none';this.parentElement.style.background='#d9d1c5'"><small>FOOD MARKET</small></div>
+        <div class="place-body"><span class="category">คาเฟ่ / ของกิน</span><h3>ตลาดปลาบางแสน</h3><p>ตลาดอาหารทะเลบรรยากาศญี่ปุ่น มีอาหารทะเลสด ร้านอาหาร และมุมถ่ายรูป</p><div class="meta"><div><b>เหมาะไป:</b> กลางวันถึงค่ำ</div><div><b>งบประมาณ:</b> ตามเมนูและร้านค้า</div></div><div class="card-actions"><a class="map" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Bangsaen+Fish+Market">Google Maps ↗</a><button class="more" type="button" data-detail="fishmarket">ดูรายละเอียด</button></div></div>
+      </article>
+
+      <article class="place" data-category="food" data-search="ตลาดหนองมน ของฝาก ข้าวหลาม ขนม อาหารทะเล">
+        <div class="visual"><img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1000&q=85" alt="บรรยากาศร้านอาหารและตลาดหนองมน" loading="lazy" onerror="this.onerror=null;this.style.display='none';this.parentElement.style.background='#d9d1c5'"><small>LOCAL MARKET</small></div>
+        <div class="place-body"><span class="category">คาเฟ่ / ของกิน</span><h3>ตลาดหนองมน</h3><p>แหล่งซื้อของฝากชลบุรี เช่น ข้าวหลาม ขนมจาก อาหารทะเลแปรรูป และขนมพื้นถิ่น</p><div class="meta"><div><b>เหมาะไป:</b> เช้าถึงบ่าย</div><div><b>งบประมาณ:</b> ตามสินค้าที่เลือกซื้อ</div></div><div class="card-actions"><a class="map" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Nong+Mon+Market+Chonburi">Google Maps ↗</a><button class="more" type="button" data-detail="nongmon">ดูรายละเอียด</button></div></div>
+      </article>
+
+      <article class="place" data-category="food" data-search="ตลาดประมงพื้นบ้านอ่างศิลา อาหารทะเล สะพานปลา">
+        <div class="visual"><img src="https://images.unsplash.com/photo-1510130387422-82bed34b37e9?auto=format&fit=crop&w=1000&q=85" alt="อาหารทะเลสดจากตลาดประมงพื้นบ้านอ่างศิลา" loading="lazy" onerror="this.onerror=null;this.style.display='none';this.parentElement.style.background='#d9d1c5'"><small>SEAFOOD</small></div>
+        <div class="place-body"><span class="category">คาเฟ่ / ของกิน</span><h3>ตลาดประมงพื้นบ้านอ่างศิลา</h3><p>ตลาดชุมชนริมทะเล มีอาหารทะเลสดและแห้ง เลือกซื้อวัตถุดิบหรืออาหารพร้อมรับประทานได้</p><div class="meta"><div><b>เหมาะไป:</b> ช่วงเช้า</div><div><b>งบประมาณ:</b> ตามร้านและบริการ</div></div><div class="card-actions"><a class="map" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Ang+Sila+Local+Fish+Market+Chonburi">Google Maps ↗</a><button class="more" type="button" data-detail="angsila">ดูรายละเอียด</button></div></div>
+      </article>
+
+      <article class="place" data-category="culture" data-search="สถาบันวิทยาศาสตร์ทางทะเล มหาวิทยาลัยบูรพา อควาเรียม พิพิธภัณฑ์">
+        <div class="visual"><img src="https://images.unsplash.com/photo-1546026423-cc4642628d2b?auto=format&fit=crop&w=1000&q=85" alt="ฝูงปลาในอควาเรียมสถาบันวิทยาศาสตร์ทางทะเล" loading="lazy" onerror="this.onerror=null;this.style.display='none';this.parentElement.style.background='#d9d1c5'"><small>AQUARIUM</small></div>
+        <div class="place-body"><span class="category">วัฒนธรรม / ธรรมชาติ</span><h3>สถาบันวิทยาศาสตร์ทางทะเล ม.บูรพา</h3><p>อควาเรียมและพิพิธภัณฑ์วิทยาศาสตร์ทางทะเล มีโซนสัตว์ทะเลและอุโมงค์ตู้ปลาขนาดใหญ่</p><div class="meta"><div><b>เหมาะไป:</b> ช่วงสายหรือบ่าย</div><div><b>ค่าเข้า:</b> ตรวจสอบอัตราล่าสุดกับสถาบัน</div></div><div class="card-actions"><a class="map" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Institute+of+Marine+Science+Burapha+University">Google Maps ↗</a><button class="more" type="button" data-detail="aquarium">ดูรายละเอียด</button></div></div>
+      </article>
+
+      <article class="place" data-category="culture" data-search="ศาลเจ้าแม่สามมุข ศาลเจ้า วัฒนธรรม ความเชื่อ">
+        <div class="visual"><img src="https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=1000&q=85" alt="สถาปัตยกรรมศาลเจ้าและสถานที่สักการะ" loading="lazy" onerror="this.onerror=null;this.style.display='none';this.parentElement.style.background='#d9d1c5'"><small>LOCAL CULTURE</small></div>
+        <div class="place-body"><span class="category">วัฒนธรรม / ธรรมชาติ</span><h3>ศาลเจ้าแม่สามมุข</h3><p>ศาลเจ้าจีนบนเขาสามมุข เป็นสถานที่ที่ชาวบ้านและนักท่องเที่ยวแวะสักการะ</p><div class="meta"><div><b>เหมาะไป:</b> ช่วงเช้า</div><div><b>ค่าเข้า:</b> ไม่มีข้อมูลค่าเข้าอย่างเป็นทางการ</div></div><div class="card-actions"><a class="map" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Chao+Mae+Sam+Muk+Shrine">Google Maps ↗</a><button class="more" type="button" data-detail="shrine">ดูรายละเอียด</button></div></div>
+      </article>
+
+      <article class="place" data-category="culture" data-search="หาดวอนนภา ชุมชนประมง อาหารทะเล ธรรมชาติ">
+        <div class="visual"><img src="https://images.unsplash.com/photo-1500375592092-40eb2168fd21?auto=format&fit=crop&w=1000&q=85" alt="คลื่นทะเลบริเวณหาดวอนนภา" loading="lazy" onerror="this.onerror=null;this.style.display='none';this.parentElement.style.background='#d9d1c5'"><small>COASTAL LIFE</small></div>
+        <div class="place-body"><span class="category">วัฒนธรรม / ธรรมชาติ</span><h3>หาดวอนนภา</h3><p>ชายหาดต่อเนื่องจากบางแสนด้านใต้ ใกล้ชุมชนประมงและมีร้านอาหารริมทะเล</p><div class="meta"><div><b>เหมาะไป:</b> เย็นถึงค่ำ</div><div><b>ค่าเข้า:</b> ชายหาดสาธารณะ</div></div><div class="card-actions"><a class="map" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Wonnapha+Beach+Chonburi">Google Maps ↗</a><button class="more" type="button" data-detail="wonnapha">ดูรายละเอียด</button></div></div>
+      </article>
+    </div>
+  </section>
+
+  <section id="tips">
+    <div class="section-head"><div><h2>ทิปก่อนออกเดินทาง</h2><p>เที่ยวสบาย ๆ และเคารพพื้นที่ชุมชน</p></div></div>
+    <div class="tips">
+      <div class="tip"><strong>เลือกเวลาให้เหมาะ</strong><p>ชายหาดและจุดชมวิวเหมาะช่วงเช้าหรือเย็น ส่วนอควาเรียมเป็นตัวเลือกช่วงแดดแรง</p></div>
+      <div class="tip"><strong>ระวังลิงที่เขาสามมุข</strong><p>ไม่ถืออาหารล่อ ไม่ให้อาหาร ไม่เข้าใกล้ และเก็บของใช้ให้มิดชิด</p></div>
+      <div class="tip"><strong>เช็กการเดินทาง</strong><p>วันหยุดรถอาจหนาแน่น ควรเผื่อเวลาหาที่จอดและตรวจสอบสภาพจราจรก่อนออกเดินทาง</p></div>
+    </div>
+    <div class="notice"><b>หมายเหตุ:</b> เวลาเปิด-ปิด ราคา และบริการของแต่ละแห่งอาจเปลี่ยนแปลงได้ เว็บไซต์นี้เป็นคู่มือเบื้องต้น ควรตรวจสอบกับสถานที่ก่อนเดินทาง โดยเฉพาะวันหยุดและเทศกาล</div>
+  </section>
+</main>
+
+<footer><div class="wrap"><b>BANGSAEN.GUIDE</b><p>คู่มือท่องเที่ยวบางแสน จ.ชลบุรี | ชมสถานที่ อ่านรายละเอียด และเปิดแผนที่ได้ในหน้าเดียว</p><p>ภาพประกอบจาก Unsplash เป็นภาพบรรยากาศประกอบ ไม่จำเป็นต้องเป็นภาพถ่ายจากสถานที่จริงทุกภาพ</p></div></footer>
+
+<!-- หน้าต่างรายละเอียดจะแสดงภายในหน้าเว็บ ไม่เปิดเว็บภายนอก -->
+<div class="modal" id="placeModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-hidden="true">
+  <div class="modal-panel">
+    <button class="modal-close" id="modalClose" type="button" aria-label="ปิดหน้าต่าง">×</button>
+    <img class="modal-image" id="modalImage" src="" alt="">
+    <div class="modal-content">
+      <span class="category" id="modalCategory"></span>
+      <h2 id="modalTitle"></h2>
+      <p id="modalDescription"></p>
+      <div class="detail-grid">
+        <section class="detail-box"><h3>ไฮไลต์น่าสนใจ</h3><p id="modalHighlights"></p></section>
+        <section class="detail-box"><h3>ช่วงเวลาที่เหมาะไป</h3><p id="modalBestTime"></p></section>
+        <section class="detail-box"><h3>ค่าเข้า / งบประมาณ</h3><p id="modalBudget"></p></section>
+        <section class="detail-box"><h3>ข้อควรระวัง / ทิป</h3><p id="modalTips"></p></section>
+      </div>
+      <a class="modal-map" id="modalMap" href="#" target="_blank" rel="noopener">เปิด Google Maps ↗</a>
+    </div>
+  </div>
+</div>
+
+<script>
+(() => {
+  const places = {
+    bangsaen: {
+      name:"หาดบางแสน", category:"ชายหาด / จุดชมวิว",
+      image:"https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1400&q=85",
+      description:"ชายหาดยอดนิยมของจังหวัดชลบุรี มีแนวชายฝั่งสำหรับเดินเล่น พักผ่อน เล่นน้ำ และมีร้านอาหารกับบริการชายหาดตลอดแนว เหมาะทั้งการมาเที่ยวแบบครอบครัวและแวะพักระหว่างทริปชลบุรี",
+      highlights:"เดินเล่นริมทะเล • นั่งพักผ่อนริมชายหาด • ชมแสงเย็นและบรรยากาศทะเล • เลือกหาร้านอาหารทะเลใกล้ชายหาด",
+      bestTime:"ช่วงเช้าประมาณ 07:00–10:00 น. อากาศไม่ร้อนมาก หรือช่วง 16:00 น. เป็นต้นไปสำหรับเดินเล่นและชมพระอาทิตย์ตก",
+      budget:"ไม่มีค่าเข้าชายหาด ค่าใช้จ่ายขึ้นอยู่กับอาหาร เครื่องดื่ม เก้าอี้ผ้าใบ และกิจกรรมที่เลือก ควรสอบถามราคาก่อนใช้บริการ",
+      tips:"ตรวจธงหรือป้ายเตือนก่อนลงเล่นน้ำ ระวังคลื่นและกระแสน้ำ เก็บขยะกลับให้เรียบร้อย วันหยุดควรเผื่อเวลาหาที่จอดรถ",
+      map:"https://www.google.com/maps/search/?api=1&query=Bang+Saen+Beach+Chonburi"
+    },
+    khaosammuk: {
+      name:"เขาสามมุข", category:"ชายหาด / จุดชมวิว",
+      image:"https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=1400&q=85",
+      description:"เนินเขาริมทะเลที่เป็นจุดชมวิวสำคัญของบางแสน สามารถมองเห็นทิวทัศน์ชายฝั่งและแวะสักการะศาลเจ้าแม่สามมุขได้ในบริเวณใกล้เคียง",
+      highlights:"ชมวิวทะเลจากมุมสูง • ถ่ายภาพแนวชายฝั่ง • แวะสถานที่สักการะ • ขับรถชมบรรยากาศรอบเขา",
+      bestTime:"ช่วงเช้าหรือช่วงเย็น แสงนุ่มและอากาศสบายกว่าตอนกลางวัน",
+      budget:"พื้นที่ชมวิวสาธารณะโดยทั่วไปไม่เก็บค่าเข้า แต่ค่าเดินทางและค่าอาหารขึ้นอยู่กับผู้เดินทาง",
+      tips:"มีลิงป่าในบริเวณ อย่าให้อาหารหรือเข้าใกล้ เก็บอาหารและสิ่งของให้มิดชิด ขับรถช้า ๆ และจอดในจุดที่อนุญาต",
+      map:"https://www.google.com/maps/search/?api=1&query=Khao+Sam+Muk+Chonburi"
+    },
+    laemthaen: {
+      name:"แหลมแท่น", category:"ชายหาด / จุดชมวิว",
+      image:"https://images.unsplash.com/photo-1473116763249-2faaef81ccda?auto=format&fit=crop&w=1400&q=85",
+      description:"พื้นที่ริมทะเลทางตอนเหนือของหาดบางแสน บรรยากาศโปร่งและมีพื้นที่ให้เดินเล่น พักผ่อน หรือชมวิวทะเล เหมาะแวะต่อจากการเที่ยวหาดบางแสน",
+      highlights:"ชมวิวทะเลเปิด • เดินรับลม • ถ่ายภาพช่วงแสงเย็น • แวะเที่ยวต่อกับเขาสามมุขและหาดบางแสน",
+      bestTime:"ช่วงบ่ายแก่ ๆ ถึงพระอาทิตย์ตก ควรตรวจสภาพอากาศก่อนเดินทาง",
+      budget:"พื้นที่สาธารณะโดยทั่วไปไม่เก็บค่าเข้า ค่าใช้จ่ายอื่นขึ้นอยู่กับร้านอาหารและการเดินทาง",
+      tips:"ตรวจสอบพื้นที่จอดรถและการจัดกิจกรรมในวันที่ไป ระวังบริเวณขอบทางและพื้นที่ที่มีคลื่นซัด",
+      map:"https://www.google.com/maps/search/?api=1&query=Laem+Thaen+Bangsaen"
+    },
+    fishmarket: {
+      name:"ตลาดปลาบางแสน", category:"คาเฟ่ / ของกิน",
+      image:"https://images.unsplash.com/photo-1559737558-2f5a35f4523b?auto=format&fit=crop&w=1400&q=85",
+      description:"แหล่งรวมร้านอาหารและอาหารทะเลที่ตกแต่งในบรรยากาศชวนให้นึกถึงตลาดญี่ปุ่น เหมาะกับการแวะชิมอาหาร ซื้อของกิน และถ่ายภาพกับมุมตกแต่งต่าง ๆ",
+      highlights:"อาหารทะเลและเมนูพร้อมรับประทาน • ร้านอาหารหลากหลาย • มุมถ่ายภาพสไตล์ญี่ปุ่น • เหมาะแวะเป็นมื้อกลางวันหรือเย็น",
+      bestTime:"กลางวันถึงช่วงค่ำ ทั้งนี้เวลาเปิดร้านและวันหยุดของแต่ละร้านอาจไม่เหมือนกัน",
+      budget:"ไม่มีค่าเข้าตลาดที่ยืนยันได้ งบอาหารขึ้นอยู่กับร้านและเมนู ควรดูราคาก่อนสั่ง",
+      tips:"ตรวจสอบเวลาเปิดล่าสุดก่อนเดินทาง ช่วงวันหยุดอาจมีคนหนาแน่น และควรตรวจสอบเงื่อนไขที่จอดรถ",
+      map:"https://www.google.com/maps/search/?api=1&query=Bangsaen+Fish+Market"
+    },
+    nongmon: {
+      name:"ตลาดหนองมน", category:"คาเฟ่ / ของกิน",
+      image:"https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1400&q=85",
+      description:"ตลาดและย่านร้านค้าของฝากที่มีชื่อเสียงของชลบุรี เหมาะสำหรับแวะซื้อขนมพื้นถิ่นและผลิตภัณฑ์อาหารกลับบ้านระหว่างเดินทาง",
+      highlights:"ข้าวหลาม • ขนมจาก • อาหารทะเลแปรรูป • ของฝากและขนมพื้นถิ่น",
+      bestTime:"ช่วงเช้าถึงบ่าย ร้านค้าหลายแห่งเปิดขายในเวลากลางวัน แต่เวลาแต่ละร้านแตกต่างกัน",
+      budget:"ขึ้นอยู่กับสินค้าและปริมาณที่ซื้อ แนะนำเปรียบเทียบราคาจากหลายร้านก่อนตัดสินใจ",
+      tips:"สอบถามวันผลิตและวิธีเก็บรักษาอาหาร เลือกสินค้าที่บรรจุสะอาด และระวังรถเข้าออกบริเวณตลาด",
+      map:"https://www.google.com/maps/search/?api=1&query=Nong+Mon+Market+Chonburi"
+    },
+    angsila: {
+      name:"ตลาดประมงพื้นบ้านอ่างศิลา", category:"คาเฟ่ / ของกิน",
+      image:"https://images.unsplash.com/photo-1510130387422-82bed34b37e9?auto=format&fit=crop&w=1400&q=85",
+      description:"ย่านชุมชนประมงริมทะเลที่มีร้านจำหน่ายอาหารทะเลสด อาหารทะเลแห้ง และของกินท้องถิ่น เหมาะกับผู้ที่อยากเลือกซื้อวัตถุดิบหรือของฝากจากทะเล",
+      highlights:"เลือกซื้ออาหารทะเล • อาหารทะเลแห้ง • สัมผัสบรรยากาศชุมชนประมง • แวะเที่ยวต่อในย่านอ่างศิลา",
+      bestTime:"ช่วงเช้าถึงเที่ยง มักเหมาะกับการเลือกซื้อวัตถุดิบ แต่เวลาเปิดขายขึ้นอยู่กับร้าน",
+      budget:"ราคาขึ้นอยู่กับชนิดอาหารทะเล น้ำหนัก และบริการปรุงอาหาร ควรถามราคาต่อหน่วยก่อนซื้อ",
+      tips:"ตรวจความสดและวิธีเก็บรักษา สอบถามราคาก่อนชั่งหรือปรุง และเตรียมถุงเก็บความเย็นหากต้องเดินทางต่อ",
+      map:"https://www.google.com/maps/search/?api=1&query=Ang+Sila+Local+Fish+Market+Chonburi"
+    },
+    aquarium: {
+      name:"สถาบันวิทยาศาสตร์ทางทะเล ม.บูรพา", category:"วัฒนธรรม / ธรรมชาติ",
+      image:"https://images.unsplash.com/photo-1546026423-cc4642628d2b?auto=format&fit=crop&w=1400&q=85",
+      description:"แหล่งเรียนรู้ด้านทะเลและสิ่งมีชีวิตใต้ทะเลของมหาวิทยาลัยบูรพา ภายในมีส่วนจัดแสดงสัตว์ทะเลและนิทรรศการความรู้ เหมาะสำหรับครอบครัว นักเรียน และผู้สนใจธรรมชาติทางทะเล",
+      highlights:"ชมสัตว์ทะเลหลากชนิด • เรียนรู้ระบบนิเวศ • ชมตู้จัดแสดงและอุโมงค์ปลา • กิจกรรมการเรียนรู้สำหรับทุกวัย",
+      bestTime:"ช่วงสายหรือบ่ายในวันที่อากาศร้อน ควรเผื่อเวลาเข้าชมและตรวจสอบรอบการให้บริการ",
+      budget:"อัตราค่าเข้าชมและเงื่อนไขอาจเปลี่ยนแปลง โปรดตรวจสอบจากประกาศของสถาบันก่อนเดินทาง",
+      tips:"ตรวจวันและเวลาเปิดล่าสุด รวมถึงราคาบัตรแต่ละประเภท ปฏิบัติตามข้อกำหนดการถ่ายภาพและไม่เคาะกระจกตู้จัดแสดง",
+      map:"https://www.google.com/maps/search/?api=1&query=Institute+of+Marine+Science+Burapha+University"
+    },
+    shrine: {
+      name:"ศาลเจ้าแม่สามมุข", category:"วัฒนธรรม / ธรรมชาติ",
+      image:"https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=1400&q=85",
+      description:"สถานที่สักการะที่เกี่ยวข้องกับความเชื่อท้องถิ่นบนเขาสามมุข เป็นจุดแวะที่นักท่องเที่ยวสามารถเรียนรู้บรรยากาศวัฒนธรรมและชมพื้นที่โดยรอบได้",
+      highlights:"สักการะตามความเชื่อ • ชมสถาปัตยกรรมและบรรยากาศศาลเจ้า • เชื่อมทริปกับจุดชมวิวเขาสามมุข",
+      bestTime:"ช่วงเช้าหรือช่วงที่อากาศไม่ร้อน ควรตรวจสอบเวลาที่เปิดให้เข้าสักการะ",
+      budget:"ไม่ระบุค่าเข้าชมอย่างเป็นทางการ ค่าใช้จ่ายขึ้นอยู่กับการเดินทางและการทำบุญตามสมัครใจ",
+      tips:"แต่งกายสุภาพ ปฏิบัติตามข้อกำหนดของสถานที่ และไม่ถ่ายภาพในบริเวณที่มีป้ายห้าม",
+      map:"https://www.google.com/maps/search/?api=1&query=Chao+Mae+Sam+Muk+Shrine"
+    },
+    wonnapha: {
+      name:"หาดวอนนภา", category:"วัฒนธรรม / ธรรมชาติ",
+      image:"https://images.unsplash.com/photo-1500375592092-40eb2168fd21?auto=format&fit=crop&w=1400&q=85",
+      description:"ชายหาดทางด้านใต้ของบางแสนที่มีบรรยากาศชุมชนและร้านอาหารริมทะเล เป็นอีกจุดสำหรับนั่งพัก รับลม และชมวิถีชีวิตชายฝั่ง",
+      highlights:"เดินเล่นริมทะเล • นั่งรับประทานอาหารริมชายหาด • ชมบรรยากาศช่วงเย็น • แวะร้านอาหารท้องถิ่น",
+      bestTime:"ช่วงเย็นถึงค่ำ อากาศมักสบายกว่าช่วงกลางวัน",
+      budget:"ชายหาดเป็นพื้นที่สาธารณะ ค่าใช้จ่ายขึ้นอยู่กับอาหาร เครื่องดื่ม และบริการของร้านค้า",
+      tips:"ตรวจสอบสภาพคลื่นก่อนลงน้ำ ระวังพื้นที่ลื่นและรักษาความสะอาด รวมถึงสอบถามราคาก่อนใช้บริการร้านค้า",
+      map:"https://www.google.com/maps/search/?api=1&query=Wonnapha+Beach+Chonburi"
+    }
+  };
+
+  const modal = document.getElementById("placeModal");
+  const modalClose = document.getElementById("modalClose");
+  const modalImage = document.getElementById("modalImage");
+  let lastFocusedElement = null;
+
+  function openModal(key, trigger) {
+    const place = places[key];
+    if (!place) return;
+    lastFocusedElement = trigger || document.activeElement;
+    document.getElementById("modalCategory").textContent = place.category;
+    document.getElementById("modalTitle").textContent = place.name;
+    document.getElementById("modalDescription").textContent = place.description;
+    document.getElementById("modalHighlights").textContent = place.highlights;
+    document.getElementById("modalBestTime").textContent = place.bestTime;
+    document.getElementById("modalBudget").textContent = place.budget;
+    document.getElementById("modalTips").textContent = place.tips;
+    modalImage.src = place.image;
+    modalImage.alt = "ภาพประกอบ " + place.name;
+    modalImage.onerror = function () {
+      this.onerror = null;
+      this.removeAttribute("src");
+      this.style.background = "#d9d1c5";
+    };
+    modalImage.style.background = "";
+    document.getElementById("modalMap").href = place.map;
+    modal.classList.add("open");
+    modal.setAttribute("aria-hidden", "false");
+    document.body.classList.add("modal-open");
+    modalClose.focus();
+  }
+
+  function closeModal() {
+    if (!modal.classList.contains("open")) return;
+    modal.classList.remove("open");
+    modal.setAttribute("aria-hidden", "true");
+    document.body.classList.remove("modal-open");
+    if (lastFocusedElement && typeof lastFocusedElement.focus === "function") lastFocusedElement.focus();
+  }
+
+  document.querySelectorAll("[data-detail]").forEach(button => {
+    button.addEventListener("click", () => openModal(button.dataset.detail, button));
+  });
+  modalClose.addEventListener("click", closeModal);
+  modal.addEventListener("click", event => {
+    if (event.target === modal) closeModal();
+  });
+  document.addEventListener("keydown", event => {
+    if (event.key === "Escape") closeModal();
+  });
+})();
+</script>
+
+<!-- เปลี่ยนภาพได้ที่ src ของแท็ก img ภายใน .visual ของการ์ดแต่ละใบ
+     และเปลี่ยนภาพในหน้าต่างรายละเอียดได้ที่ค่า image ของสถานที่นั้นในออบเจ็กต์ places ด้านบน -->
+</body>
+</html>
